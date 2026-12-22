@@ -1,0 +1,84 @@
+/* Tekrar eden görseller. components.css'ten sonra yüklenir. Örnekler: ../katalog.html */
+
+/* 1 Hafta şeridi */
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.week button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 64px; padding: 0; border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; cursor: pointer; transition: background var(--t-base) var(--ease); }
+.week small { font: var(--type-label); color: var(--text-3); }
+.week b { font: var(--type-card); }
+.week button::after { content: ""; width: 5px; height: 5px; border-radius: 50%; }
+.week .has::after { background: var(--action-text); }
+.week button:hover { background: var(--action-soft); }
+.week [aria-pressed="true"] { background: var(--action); color: var(--on-action); }
+.week [aria-pressed="true"] small { color: inherit; }
+.week [aria-pressed="true"].has::after { background: currentColor; }
+
+/* 2 Alışkanlık ızgarası: data-v 0 ile 4 arası */
+.heat { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+.heat i { aspect-ratio: 1; border-radius: 6px; background: var(--line); }
+.heat [data-v="1"] { background: color-mix(in srgb, var(--action) 25%, transparent); }
+.heat [data-v="2"] { background: color-mix(in srgb, var(--action) 48%, transparent); }
+.heat [data-v="3"] { background: color-mix(in srgb, var(--action) 72%, transparent); }
+.heat [data-v="4"] { background: var(--action); }
+.heat .today { outline: 2px solid var(--action-text); outline-offset: 2px; }
+
+/* 3 İlerleme halkası: style="--p:72" */
+.ring { position: relative; flex: none; width: 112px; aspect-ratio: 1; display: grid; place-items: center; font: var(--type-section); }
+.ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--action) calc(var(--p) * 1%), var(--action-soft) 0); -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 11px), #000 calc(100% - 10px)); mask: radial-gradient(farthest-side, #0000 calc(100% - 11px), #000 calc(100% - 10px)); }
+
+/* 4 Gel-git eğrisi */
+.tide { display: block; width: 100%; height: 110px; overflow: visible; }
+.tide .area { fill: var(--action); opacity: .16; }
+.tide .curve { fill: none; stroke: var(--action-text); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.tide .mid { stroke: var(--field-line); stroke-dasharray: 3 5; opacity: .5; vector-effect: non-scaling-stroke; }
+
+/* 5 Ritim çubukları: data-v 0 boş, 1 küçük, 2 tam */
+.rhythm { display: flex; align-items: flex-end; gap: 4px; height: 32px; }
+.rhythm i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.rhythm [data-v="1"] { height: 16px; background: color-mix(in srgb, var(--action) 50%, transparent); }
+.rhythm [data-v="2"] { height: 30px; background: var(--action); }
+
+/* 6 Zaman akışı */
+.flow { list-style: none; padding: 0; }
+.flow li { display: grid; grid-template-columns: 52px 12px minmax(0, 1fr); gap: var(--space-3); padding-bottom: var(--space-4); position: relative; }
+.flow li:last-child { padding-bottom: 0; }
+.flow time { font: var(--type-label); letter-spacing: 0; color: var(--text-3); padding-top: 3px; }
+.flow li::before { content: ""; grid-column: 2; grid-row: 1; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; border: 2px solid var(--action-text); }
+.flow time { grid-column: 1; grid-row: 1; }
+.flow li > div { grid-column: 3; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: 68px; top: 22px; bottom: -2px; width: 2px; background: var(--line); }
+.flow .done::before { background: var(--action-text); }
+.flow .now::before { background: var(--action); box-shadow: 0 0 0 4px var(--action-soft); }
+
+/* 7 İkili kart ızgarası */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.tile { display: grid; align-content: space-between; gap: var(--space-5); min-height: 124px; padding: var(--space-4); }
+.tile svg { width: 24px; height: 24px; color: var(--action-text); }
+.tile.wide { grid-column: 1 / -1; min-height: 0; }
+
+/* 8 Adım çizgisi */
+.steps { display: flex; gap: 5px; }
+.steps i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.steps .on { background: var(--action); }
+
+/* 9 Sohbet */
+.chat { display: grid; gap: var(--space-2); }
+.msg { max-width: 84%; padding: 10px 14px; border-radius: var(--radius-card); font: var(--type-body); justify-self: start; border-bottom-left-radius: 6px; background: var(--glass-strong); border: 1px solid var(--edge); }
+.msg.me { justify-self: end; border-radius: var(--radius-card); border-bottom-right-radius: 6px; background: var(--action); border-color: transparent; color: var(--on-action); }
+
+/* 10 Flu kapak: bulanık ışık, kumlu doku, büyük yazı. İki modda da lacivert kalır; yazı sol altta durur. */
+.mesh { position: relative; isolation: isolate; overflow: hidden; min-height: 240px; padding: var(--space-5); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-2); border-radius: var(--radius-sheet); color: #fff; background: #000048; }
+.mesh::before { content: ""; position: absolute; inset: -20%; z-index: -2; background: radial-gradient(38% 46% at 88% 12%, rgba(255,255,255,.95), rgba(176,184,255,.75) 38%, transparent 100%), radial-gradient(52% 62% at 62% 30%, rgba(72,84,235,.95), transparent 100%), radial-gradient(60% 60% at 12% 100%, #000024, transparent 100%), #000080; filter: blur(18px); }
+.mesh::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--grain); opacity: .3; mix-blend-mode: overlay; }
+.mesh :is(.t-small, .t-body, .t-label) { color: rgba(255,255,255,.9); }
+
+/* 11 Buzlu cam: arkadaki görsel net, camın altında kalan kısmı flu. İçine <img> veya <svg> ve .frost koy. */
+.scene { position: relative; isolation: isolate; overflow: hidden; min-height: 320px; display: grid; align-items: end; padding: var(--space-3); border-radius: var(--radius-sheet); color: #fff; background: #000048; }
+.scene > :is(img, svg.photo) { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.frost { padding: var(--space-4); border: 1px solid rgba(255,255,255,.28); border-radius: var(--radius-card); background: rgba(0,0,96,.46); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.frost :is(.t-small, .t-body, .t-label) { color: rgba(255,255,255,.92); }
+
+/* 12 Yağmurlu cam: bütün görsel flu, damlaların içi net. Damla yerleri .drops içinde. */
+.rain > :is(img, svg.photo) { filter: blur(9px); transform: scale(1.08); }
+.rain .drops { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+/* Yazının altı koyulaşır; beyaz görselin üstünde de okunur. */
+.rain::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,64,.94) 12%, rgba(0,0,64,.72) 34%, rgba(0,0,64,.18) 70%); }
