@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="gorseller.css">
+  <!-- yalnız 117, 118, 119 veya 122 kullanılıyorsa: <link rel="stylesheet" href="baskilar.css"> -->
 </head>
 <body>
   <div class="ambient" aria-hidden="true"><i></i></div>
@@ -76,6 +77,16 @@ Android'de küreler gerçek bulanıklık almaz, saydamlıkla yumuşatılır. Kum
 | Yükleniyor | `skeleton`, gerçek içeriğin ölçüsünde |
 | Pencere | `<dialog class="sheet">` |
 | Gezinme | `glass nav`, en çok 5 öğe, seçiliye `aria-current="page"` |
+
+## Şablonlar
+
+`assets/sablonlar.html` içindeki 10 şablon `web/sablonlar.css` ister; takvim ve bildirim `web/sablonlar.js` ile çalışır. Şablon pencereye değil kendi kutusuna göre yerleşir, bu yüzden kök `.sb` sınıfını koru. `.sb-tel` yalnız telefonu göstermek içindir; gerçek uygulamada `<main class="sb">` yaz.
+
+- `ayseTakvim(kök, olaylar, bugün)`: olay `{tarih: '2026-12-23', saat: '10.30', ad, yer}`
+- `ayseTost({yazi, tur: 'tamam|hata|bekle', eylem: {ad, yap}, kutu})`: kısa bildirim. Hata kendiliğinden kapanmaz; `bekle` kapatma işlevi döndürür
+- `ayseBildirim(kök, değişince)`: süzgeç, okundu ve boş hali
+
+Şablonu değiştirince `python scripts/dokuman.py` çalıştır; doküman ve gömülü simgeler yenilenir.
 
 ## Ekran kalıpları
 

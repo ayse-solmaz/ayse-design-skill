@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """ayse-design büyük sahneler: anıt, manzara, ipek, raket, saha, bulut, kedi.
-assets/web/sahneler.svg dosyasını üretir ve aynı seti assets/katalog.html içine gömer.
+assets/web/sahneler.svg dosyasını üretir.
 
-Kullanım:  python scripts/sahne.py
+Kullanım:  python scripts/sahne.py && python scripts/dokuman.py   (ikincisi sahneleri dokümana gömer)
 Renkler yalnız lacivert ile beyaz arası. s-monument ve s-cat yazı rengini (currentColor) kullanır, diğerleri sabit renklidir.
 """
 import math
@@ -298,6 +298,162 @@ def erime():
     return p(d, shape_rendering='crispEdges')
 
 
+# ---------------------------------------------------------------- 104, 105 çayır
+def tepe_yolu(y0, dalga, W=1100, H=700, adim=22):
+    f = lambda x: y0 + sum(a * sin(x * w + q) for a, w, q in dalga)
+    return f, 'M0 ' + str(H) + ''.join(f'L{x} {s(f(x))}' for x in range(0, W + adim, adim)) + f'V{H}Z'
+
+
+def ot(f, y1, n, boy, tohum, W=1100):
+    """Tepenin üstünü kısa otlarla kaplar. Uzakta sık ve küçük, yakında seyrek ve uzun: derinlik böyle görünür."""
+    random.seed(tohum)
+    K = ['', '', '']
+    for i in range(n):
+        t = random.random() ** .8
+        x = random.random() * W
+        y = f(x) + (y1 - f(x)) * t
+        h = boy * (.35 + t) * (.7 + random.random() * .6)
+        K[i % 3] += f'M{x:.0f} {y:.0f}q{(random.random() - .5) * h * .3:.1f} {-h * .6:.1f} {(random.random() - .4) * h * .8:.1f} {-h:.1f}'
+    return K
+
+
+def cayir():
+    u, uy = tepe_yolu(392, ((34, .0052, 2.1), (12, .013, .4)))
+    o, oy = tepe_yolu(440, ((52, .0061, 4.1), (14, .015, 1.7)))
+    y_, yy = tepe_yolu(540, ((40, .0049, .7), (10, .017, 2.9)))
+    bul = ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="#fff" fill-opacity="{q}"/>' for x, y, a, b, q in ((210, 130, 190, 20, .34), (330, 112, 120, 15, .3), (820, 210, 230, 17, .32), (930, 192, 130, 14, .3), (560, 300, 300, 14, .3)))
+    k = '<rect width="1100" height="700" fill="url(#sg-cgok)"/><g filter="url(#sf-golge)">' + bul + '</g>'
+    for yol, dolgu, kk, w, renk in ((uy, 'url(#sg-c1)', ot(u, 520, 520, 6, 1), .9, (L2, L1, L5)), (oy, 'url(#sg-c2)', ot(o, 640, 1100, 11, 2), 1.2, (L4, L2, N1)), (yy, 'url(#sg-c3)', ot(y_, 716, 1300, 26, 3), 1.7, (L5, L3, N2))):
+        k += f'<path d="{yol}" fill="{dolgu}"/>' + ''.join(f'<path d="{d}" fill="none" stroke="{r}" stroke-width="{w}" stroke-linecap="round" stroke-opacity=".8"/>' for d, r in zip(kk, renk))
+    return k
+
+
+# ---------------------------------------------------------------- 103 flu çiçek
+def cicek():
+    k = f'<rect width="400" height="480" fill="url(#sg-cic)"/><g filter="url(#sf-yaprak)">'
+    yaprak = [((200, 330), (150, 260), (60, 230), (-30, 40), '#fff', 70, .9), ((196, 320), (150, 210), (90, 120), (70, -40), L1, 62, .95), ((200, 316), (185, 200), (170, 90), (190, -50), '#fff', 58, .9), ((204, 318), (240, 200), (300, 110), (300, -40), L1, 66, .9),
+              ((206, 326), (270, 250), (370, 190), (430, 50), '#fff', 54, .85), ((198, 326), (120, 290), (50, 300), (-30, 250), L2, 46, .8), ((206, 328), (290, 300), (360, 310), (430, 260), L2, 44, .7)]
+    for a, b, c, d, r, w, q in yaprak:
+        k += p(serit(bez(a, b, c, d, n=16), [8, w, w * .8]), fill=r, fill_opacity=q)
+    for a, b, c, d, w in (((200, 334), (172, 230), (120, 130), (120, -30), 13), ((202, 330), (215, 210), (240, 110), (246, -30), 15), ((200, 336), (140, 270), (40, 200), (-20, 130), 10), ((204, 334), (270, 270), (350, 220), (420, 150), 11)):
+        k += p(serit(bez(a, b, c, d, n=16), [4, w, w * 1.6]), fill=L6, fill_opacity=.72)
+    k += p(serit(bez((200, 270), (190, 340), (206, 400), (200, 500)), [30, 44, 26]), fill=N3) + p(serit(bez((222, 330), (232, 380), (234, 430), (238, 500)), [6, 26, 40]), fill=L3)
+    return k + '</g><rect width="400" height="480" fill="url(#sg-cic2)"/>'
+
+
+# ---------------------------------------------------------------- 129 flu tavşan, içinde uyuyan net tavşan
+def tavsan():
+    k = '<rect width="400" height="560" fill="url(#sg-tgok)"/>'
+    # büyük tavşan: önce koyu hale, sonra açık gövde; ikisi de flu
+    govde = 'M96 372C58 300 84 214 160 198C226 184 262 214 276 246C318 238 366 262 372 318C378 372 340 416 290 414C262 440 216 446 178 440C140 436 112 408 96 372Z'
+    kulak = 'M286 262C254 214 204 148 196 104C240 112 304 168 326 226C332 246 322 262 306 266Z'
+    kulak2 = 'M300 268C254 250 190 238 142 240C166 270 238 304 300 306Z'
+    k += f'<g filter="url(#sf-tav1)">{p(govde, fill=L3)}{p(kulak, fill=L3)}<circle cx="82" cy="212" r="28" fill="{L1}"/><ellipse cx="196" cy="456" rx="88" ry="20" fill="{L3}"/><ellipse cx="58" cy="468" rx="66" ry="28" fill="{L3}"/><circle cx="136" cy="482" r="15" fill="{L1}"/></g>'
+    k += f'<g filter="url(#sf-tav2)">{p(govde, fill="url(#sg-tav)")}{p(kulak, fill="url(#sg-kulak)")}{p(kulak2, fill="url(#sg-kulak2)")}<ellipse cx="318" cy="340" rx="42" ry="52" fill="#fff" fill-opacity=".34"/></g>'
+    k += '<g filter="url(#sf-tav3)"><ellipse cx="322" cy="318" rx="12" ry="6" fill="#fff" fill-opacity=".9"/></g>'
+    # küçük tavşan: net, yumuşak gölgeli
+    k += '<g transform="translate(180 268) scale(1.12)">'
+    k += p('M40 44C36 20 40 -2 52 -10C62 2 60 28 52 46Z', fill='url(#sg-kt)') + p('M46 -2C44 12 45 26 47 38C52 26 54 10 51 -2Z', fill=L1, fill_opacity=.55)
+    k += p('M30 46C16 30 4 22 -4 20C-4 34 10 48 26 54Z', fill='url(#sg-kt)') + p('M4 26C8 36 16 44 25 49C22 40 14 31 4 26Z', fill=L1, fill_opacity=.55)
+    k += p('M44 58C70 62 84 88 78 114C72 136 40 142 18 136C6 132 6 120 16 116C12 98 18 74 44 58Z', fill='url(#sg-kt)')
+    k += '<circle cx="78" cy="122" r="8.500" fill="#fff"/>'
+    k += p('M18 62C18 46 32 38 46 42C60 46 64 62 56 74C48 86 28 86 20 76C16 72 17 67 18 62Z', fill='url(#sg-kt2)')
+    k += p('M22 100C12 100 2 106 0 114C8 118 22 116 32 110C40 106 38 98 30 98Z', fill='url(#sg-kt2)') + p('M34 96C40 104 34 112 24 114', fill='none', stroke=L1, stroke_width=1.6, stroke_linecap='round', stroke_opacity=.8)
+    k += p('M27 64C30 68 35 68 38 65', fill='none', stroke=N3, stroke_width=2.2, stroke_linecap='round') + f'<ellipse cx="25" cy="73" rx="4.500" ry="2.800" fill="{L1}" fill-opacity=".6"/>'
+    k += '</g>'
+    for x, y, r, a in ((150, 292, 34, .7), (356, 176, 44, .95)):
+        k += p(f'M{x} {y - r}C{x + r * .08:.1f} {y - r * .2:.1f} {x + r * .2:.1f} {y - r * .08:.1f} {x + r} {y}C{x + r * .2:.1f} {y + r * .08:.1f} {x + r * .08:.1f} {y + r * .2:.1f} {x} {y + r}C{x - r * .08:.1f} {y + r * .2:.1f} {x - r * .2:.1f} {y + r * .08:.1f} {x - r} {y}C{x - r * .2:.1f} {y - r * .08:.1f} {x - r * .08:.1f} {y - r * .2:.1f} {x} {y - r}Z', fill='#fff', fill_opacity=a)
+    return k
+
+
+# ---------------------------------------------------------------- 101 yağmurlu pencerede okuyan
+def okuyan():
+    random.seed(9)
+    k = '<rect width="400" height="340" fill="url(#sg-oda)"/><rect x="118" y="-10" width="290" height="232" fill="url(#sg-cam2)"/>'
+    k += '<g filter="url(#sf-golge)">' + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" fill-opacity="{q}"/>' for x, y, r, c, q in ((168, 60, 20, '#fff', .5), (232, 34, 13, L1, .7), (340, 70, 26, L1, .5), (372, 150, 18, '#fff', .45), (150, 140, 14, L2, .8), (300, 26, 10, '#fff', .6))) + '</g>'
+    k += p('M118 74H400M254 -10V222', stroke=N3, stroke_width=5, fill='none')
+    # damlalar
+    d1 = ''.join(daire(120 + random.random() * 280, random.random() * 218, .7 + random.random() * 1.9) for _ in range(150))
+    iz = ''.join(f'M{s(x)} {s(y)}q{s(random.random() * 3 - 1.5)} {s(h / 2)} 0 {s(h)}' for x, y, h in ((124 + random.random() * 270, random.random() * 150, 18 + random.random() * 46) for _ in range(26)))
+    k += p(d1, fill='#fff', fill_opacity=.55) + p(iz, fill='none', stroke='#fff', stroke_opacity=.4, stroke_width=1.3, stroke_linecap='round')
+    # raf ve kitaplar
+    k += f'<rect x="0" y="-4" width="112" height="250" fill="{N3}"/>'
+    for y in (52, 116, 180):
+        x = 5
+        while x < 98:
+            w, h = random.choice((6, 8, 10, 13)), random.randint(34, 50)
+            k += f'<rect x="{x}" y="{y - h}" width="{w}" height="{h}" rx="1" fill="{random.choice((L6, L5, L4, L2, N1, L1, L6))}"/>' + f'<path d="M{x + 1.5} {y - h + 7}h{w - 3}" stroke="#fff" stroke-opacity=".5"/>'
+            x += w + random.choice((1, 1, 2, 5))
+        k += f'<rect x="0" y="{y}" width="112" height="5" fill="{L6}"/>'
+    # lamba ışığı
+    k += f'<path d="M318 128L252 300H420V150Z" fill="{L1}" fill-opacity=".2" filter="url(#sf-golge)"/>' + p('M322 278V178Q322 134 352 130', fill='none', stroke=N2, stroke_width=6, stroke_linecap='round') + p('M302 279Q302 270 322 270T342 279Z', fill=N2) + p('M336 116L382 126L366 160L316 146Z', fill=L3) + p('M318 146L366 160L362 165L317 151Z', fill='#fff')
+    # figür
+    k += p('M128 300C124 236 146 206 190 202C238 200 262 234 262 300Z', fill='url(#sg-kazak)') + p('M170 214C176 224 206 226 214 212', fill='none', stroke=L1, stroke_width=5, stroke_linecap='round') \
+        + f'<path d="M184 216V166H202V216Z" fill="{L1}"/>' + p(yildiz(193, 150, 56, 25, don=-7), fill='url(#sg-bas)', stroke='#fff', stroke_opacity=.75, stroke_width=1.6, stroke_linejoin='round') \
+        + p('M171 160Q177 166 183 160M199 159Q205 165 211 159', fill='none', stroke=N2, stroke_width=3, stroke_linecap='round') + p('M187 172Q192 176 197 171', fill='none', stroke=N2, stroke_width=2.4, stroke_linecap='round')
+    # masa, kitap, kollar
+    k += f'<path d="M-10 278H410V350H-10Z" fill="{N2}"/><path d="M-10 278H410V285H-10Z" fill="{L4}"/>'
+    k += p('M193 262C170 246 132 246 108 256L98 306C130 296 168 298 193 312C218 298 262 296 292 306L280 256C256 246 216 246 193 262Z', fill='#fff') + p('M193 262V312M193 262C170 246 132 246 108 256L98 306C130 296 168 298 193 312Z', fill=L1, fill_opacity=.55) \
+        + p(''.join(f'M{116 - i * 2} {s(264 + i * 9)}Q150 {s(256 + i * 9)} 182 {s(268 + i * 9)}' for i in range(4)) + ''.join(f'M204 {s(268 + i * 9)}Q238 {s(256 + i * 9)} {272 + i * 2} {s(264 + i * 9)}' for i in range(4)), fill='none', stroke=L3, stroke_width=1.6, stroke_linecap='round')
+    k += p(serit(bez((140, 246), (112, 270), (104, 286), (118, 296)), [30, 24, 15]) + serit(bez((250, 246), (278, 268), (288, 284), (274, 296)), [30, 24, 15]), fill=L6) + p(daire(119, 295, 9) + daire(273, 295, 9), fill=L1)
+    k += ''.join(f'<rect x="{x}" y="{y}" width="{w}" height="11" rx="2" fill="{c}"/><path d="M{x + 5} {y + 7.5}h{w - 12}" stroke="#fff" stroke-opacity=".6"/>' for x, y, w, c in ((10, 267, 74, L5), (16, 256, 62, L1), (8, 245, 70, L6))) + f'<path d="M334 262h32v22a10 10 0 0 1-10 10h-12a10 10 0 0 1-10-10Z" fill="#fff"/><path d="M366 268h5a6 6 0 0 1 0 13h-5" fill="none" stroke="#fff" stroke-width="3.500"/>'
+    return k + p('M344 252q-4-6 0-11t0-11M355 252q-4-6 0-11t0-11', fill='none', stroke='#fff', stroke_opacity=.7, stroke_width=2, stroke_linecap='round')
+
+
+# ---------------------------------------------------------------- 99, 100 kuşbakışı parkur
+YOL_ = ((62, 214), (112, 190), (138, 262), (196, 262), (252, 262), (262, 214), (330, 232))
+KUM_YERI = ((118, 300, 22, 11), (214, 214, 20, 9), (48, 288, 13, 17), (232, 312, 15, 8), (120, 506, 30, 14))
+
+
+def cim_yolu():
+    return serit(bez(*YOL_, n=18), [92, 78, 58, 66, 78]) + daire(64, 212, 46)
+
+
+def parkur():
+    random.seed(21)
+    k = f'<rect width="320" height="600" fill="{N1}"/>'
+    # açıklıklar
+    for d, r in (('M-20 -20H150C160 60 90 96 20 92L-20 110Z', L6), ('M-20 430C60 380 150 400 200 450C250 500 330 470 340 440V620H-20Z', L6), ('M230 330C270 300 330 300 340 330V400C290 410 230 390 230 330Z', L6)):
+        k += p(d, fill=r)
+    k += p(serit(bez(*YOL_, n=18), [120, 104, 86, 92, 104]) + daire(64, 212, 60), fill=L6) + p(cim_yolu(), fill='url(#sg-cim)')
+    k += '<g clip-path="url(#sc-cim)">' + p(''.join(f'M{x} 120L{x - 40} 330h11L{x + 11} 120Z' for x in range(20, 400, 22)), fill='#fff', fill_opacity=.13) + '</g>'
+    kum = lambda cx, cy, rx, ry, t: tuylu_yumusak(cx, cy, rx, ry, t)
+    k += p(''.join(kum(*q, i + 1) for i, q in enumerate(KUM_YERI)), fill='#fff', fill_opacity=.88) + p(''.join(kum(x + 1, y + 1, a * .66, b * .58, i + 6) for i, (x, y, a, b) in enumerate(KUM_YERI)), fill=L1)
+    k += p(kum(262, 428, 52, 22, 9), fill=L2) + p(kum(262, 426, 42, 16, 9), fill=L1, fill_opacity=.7) + p('M236 424h20M262 432h22M244 416h12', fill='none', stroke='#fff', stroke_width=1.6, stroke_linecap='round')
+    # ağaçlar: orman, seyrek ağaç
+    orta = [q for q in bez(*YOL_, n=18)]
+    uzak = lambda x, y: min(math.hypot(x - a, y - b) for a, b in orta)
+    A = []
+    for _ in range(1500):
+        x, y = random.random() * 330 - 5, random.random() * 610 - 5
+        u = uzak(x, y)
+        acik = (y < 90 and x < 140) or (y > 440) or (x > 226 and 310 < y < 460)
+        if u < 64 or math.hypot(x - 262, (y - 428) * 1.9) < 66 or any(math.hypot(x - a, (y - b) * c / d) < c + 9 for a, b, c, d in KUM_YERI) or (acik and random.random() > .07) or any(math.hypot(x - a, y - b) < 7 for a, b, _ in A):
+            continue
+        A.append((x, y, 4.6 + random.random() * 4.4))
+    A.sort(key=lambda q: q[1])
+    k += p(''.join(daire(x + 2.4, y + 3, r) for x, y, r in A), fill=N3, fill_opacity=.75)
+    for i, c in enumerate((N2, '#0a14a0', L6)):
+        k += p(''.join(daire(x, y, r) for j, (x, y, r) in enumerate(A) if j % 3 == i), fill=c)
+    k += p(''.join(daire(x - r * .3, y - r * .35, r * .42) for x, y, r in A), fill=L4, fill_opacity=.75)
+    P = [(x, y) for x, y in bez(*YOL_, n=30)]
+    L, R = [], []
+    for i, (x, y) in enumerate(P):
+        a = rad(math.degrees(math.atan2(P[min(i + 1, len(P) - 1)][1] - P[max(i - 1, 0)][1], P[min(i + 1, len(P) - 1)][0] - P[max(i - 1, 0)][0])))
+        w = 58 - 13 * sin(pi * i / (len(P) - 1))
+        L.append((x - sin(a) * w, y + cos(a) * w)); R.append((x + sin(a) * w, y - cos(a) * w))
+    x0, y0 = P[0]
+    a0 = math.atan2(L[0][1] - y0, L[0][0] - x0)
+    kap = [(x0 + 58 * cos(a0 + pi * i / 14), y0 + 58 * sin(a0 + pi * i / 14)) for i in range(1, 14)]
+    k += p('M' + 'L'.join(f'{s(x)} {s(y)}' for x, y in L[:6:-1] + kap[2:] + R), fill='none', stroke='#fff', stroke_width=4.5, stroke_dasharray='1.6 3.6', stroke_linejoin='round')
+    return k + p('M' + 'L'.join(f'{s(x)} {s(y)}' for x, y in P), fill='none', stroke='#fff', stroke_width=1.8, stroke_dasharray='1 5', stroke_linecap='round')
+
+
+def tuylu_yumusak(cx, cy, rx, ry, tohum):
+    r = random.Random(tohum)
+    return yumusak([(cx + rx * (.8 + r.random() * .4) * cos(i * pi / 5), cy + ry * (.8 + r.random() * .4) * sin(i * pi / 5)) for i in range(10)])
+
+
 def g(id_, *S, tur='0 0 0 1', birim=''):
     x1, y1, x2, y2 = tur.split()
     b = f' gradientUnits="userSpaceOnUse"' if birim else ''
@@ -322,26 +478,32 @@ TANIM = ''.join([
     f'<radialGradient id="sg-puf" cx=".5" cy=".5" fx=".4" fy=".26"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset=".78" stop-color="#e2e6ff"/><stop offset=".93" stop-color="{L1}"/><stop offset="1" stop-color="{L1}" stop-opacity="0"/></radialGradient>',
     '<pattern id="s-file" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="skewY(29)"><path d="M0 0H5M0 0V5" stroke="#fff" stroke-opacity=".7" stroke-width=".9"/></pattern>',
     f'<pattern id="s-dikey" width="4" height="8" patternUnits="userSpaceOnUse"><path d="M1 0V8" stroke="{L6}" stroke-opacity=".28" stroke-width="1"/></pattern>',
+    g('sg-cgok', (0, L6, 1), (.3, L4, 1), (.58, L1, 1)), g('sg-c1', (0, L1, 1), (.3, L3, 1), (1, L6, 1)), g('sg-c2', (0, L3, 1), (.35, L6, 1), (1, N1, 1)), g('sg-c3', (0, L6, 1), (.4, N1, 1), (1, N3, 1)),
+    g('sg-cic', (0, L6, 1), (.5, L4, 1), (1, L1, 1), tur='0 0 .3 1'), g('sg-cic2', (0, L6, .3), (.4, L6, 0), (1, L1, .1)),
+    g('sg-tgok', (0, N1, 1), (1, L6, 1)), g('sg-kt', (0, '#fff', 1), (.55, '#fff', 1), (1, L2, 1), tur='.2 0 .8 1'), g('sg-kt2', (0, '#fff', 1), (.6, '#fff', 1), (1, L2, 1)),
+    f'<radialGradient id="sg-tav" cx=".56" cy=".6" r=".56"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="{L2}"/><stop offset=".78" stop-color="{L1}"/><stop offset="1" stop-color="{L3}"/></radialGradient>',
+    g('sg-kulak', (0, L3, 1), (1, L2, 1), tur='.1 0 .9 1'), g('sg-kulak2', (0, L3, 1), (.6, L1, 1), (1, L2, 1), tur='0 0 1 .3'),
+    *(f'<filter id="sf-tav{i}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="{r}"/></filter>' for i, r in ((1, 17), (2, 9), (3, 3))),
+    '<filter id="sf-yaprak" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8 11"/></filter>',
+    g('sg-oda', (0, N1, 1), (1, N3, 1)), g('sg-cam2', (0, N1, 1), (.6, L6, 1), (1, L3, 1)), g('sg-kazak', (0, L3, 1), (1, L6, 1)), g('sg-bas', (0, '#fff', 1), (1, L1, 1)), g('sg-cim', (0, L2, 1), (1, L4, 1), tur='0 0 1 1'),
+    f'<clipPath id="sc-cim"><path d="{cim_yolu()}"/></clipPath>',
     '<clipPath id="sc-raket"><ellipse cx="245" cy="162" rx="112" ry="150" transform="rotate(38 245 162)"/></clipPath>',
 ])
 
 SAHNE = {
     's-monument': ('0 0 400 420', anit), 's-hills': ('0 0 400 520', manzara), 's-silk': ('0 0 400 260', ipek), 's-racket': ('0 0 400 400', raket), 's-islands': ('0 0 400 400', adalar),
     's-cat': ('0 -14 480 320', lambda: karalama() + kedi()), 's-clouds': ('0 0 1100 560', bulutlar), 's-wind': ('0 0 1100 620', ruzgar), 's-dissolve': ('0 0 400 140', erime),
+    's-meadow': ('0 0 1100 700', cayir), 's-flower': ('0 0 400 480', cicek), 's-reader': ('0 0 400 340', okuyan), 's-course': ('0 0 320 600', parkur), 's-rabbit': ('0 0 400 560', tavsan),
 }
 KES = ' preserveAspectRatio="xMidYMid slice"'
-KAPLA = {'s-hills', 's-silk', 's-racket', 's-islands', 's-clouds'}
+KAPLA = {'s-hills', 's-silk', 's-racket', 's-islands', 's-clouds', 's-meadow', 's-flower', 's-reader', 's-course', 's-rabbit'}
 
 
 def main():
     ic = TANIM + '\n' + '\n'.join(f'<symbol id="{k}" viewBox="{v}"{KES if k in KAPLA else KES.replace("YMid", "YMax") if k == "s-wind" else ""}>{f()}</symbol>' for k, (v, f) in SAHNE.items())
     svg = f'<svg data-set="sahneler" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>\n{ic}\n</defs></svg>'
-    yol, kat = KOK / 'assets/web/sahneler.svg', KOK / 'assets/katalog.html'
+    yol = KOK / 'assets/web/sahneler.svg'
     yol.write_text('<!-- ayse-design büyük sahneler. scripts/sahne.py üretir; elle düzenleme. Sayfaya bir kez göm, sonra <svg><use href="#s-hills"/></svg> -->\n' + svg + '\n', 'utf-8', newline='\n')
-    h = kat.read_text('utf-8')
-    if '<svg data-set="sahneler"' in h:
-        h = re.sub(r'<svg data-set="sahneler".*?</defs></svg>', lambda _: svg, h, count=1, flags=re.S)
-        kat.write_text(h, 'utf-8', newline='\n')
     print(f'{len(SAHNE)} sahne yazıldı, {yol.stat().st_size // 1024} KB')
 
 

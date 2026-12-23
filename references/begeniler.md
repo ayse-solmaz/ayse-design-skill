@@ -74,6 +74,9 @@ Ayşe'nin eski sohbetlerinden, `design.md` dosyalarından ve projelerinden çık
 | Özellik kartlarının üstünde küçük arayüz parçaları (59), flu kurdele kıvrımı (63), oluklu cam şeritleri (64), teknik artı ve hedef işaretleri, tutamaklı seçim çerçevesi (68) | 2026-12-23 on ikinci grup |
 | Bütün görseller yeniden tarandı. En güçlü tekrarlar: flu ve cam, lacivert tek renk nokta baskı, dört köşeli parıltı, yapay zekâ ekranları, büyük rakam, hap biçimli menüler | 2026-12-23 son tarama |
 | 20 karelik görsel panosu, "bu resimdeki ögeleri skille ekle" dedi: çizgi örgülü ışıklı yapılar (69), manzara üstünde beyaz liste (70), vitrin kartı, su yansımalı yazı, ipek kıvrım ve logo panjuru (71–74), saha posterleri (75), marka panosu (76), kedili yıl posteri (77), bulut ve nokta baskı hero (78, 79), baskı künyesi (80), büyük anahtar ve yığılı görev (81, 82), rüzgârlı hero (83), etiketli ve camlı takvim (84, 85), cam klasör (86) | 2026-12-23 yirmi karelik pano |
+| İkinci 20 karelik pano: flu küre dizisi ve bacaklı flu karakter (97, 98), harita ve saha üstünde cam, cam kadran (99, 100), üç cam türü (101), sıvı metal düğme ve geçiş paneli (102), cam abonelik ve hava kartı (103, 104), manzara üstünde oda panosu (105), yay hafta, fotoğraflı ay, saatlik takvim (106–108), biletli sohbet, bantlı not panosu (109, 110), büyüyen kuşlu odak akışı (111), kabartma panel ve takvim (112, 113). Aynı panoda tekrar gelenler güçlendirildi: 17, 18, 19, 21, 25, 57 | 2026-12-23 ikinci yirmi karelik pano |
+| Üçüncü pano (41–60): bozulan ve püsküren yazılar (114, 120, 121), karekodlu nokta afiş (115), sprey yıldız (116), kabarcık bulut (117), yıldız başlı ustanın ve elin nokta baskısı (118, 119), açık klasör (122), 24 duygulu göz seti (30), basamaklı başlık (23) | 2026-12-23 üçüncü yirmi karelik pano |
+| Dördüncü pano: tek çizgi el yazısı logolar ve logo denemeleri (123, 124; dördüncü kez, güçlü sinyal), solan renkli afiş (125), piksel süslü renk kartı (126), iç içe daireler (127), desenli palet (128), flu tavşan (129), eğik kartlı sistem afişi (130) | 2026-12-23 on karelik pano |
 | Attığı görsellerdeki çizim ve poster ayrıntıları da skill'de olsun istedi: göksel çizgi, damga karolar, çizimli boş ekran, bağlı yazı, ters renk daire, flu siluet, ışık çubukları, flu desenler, piksel erime, damga friz (87–96) | 2026-12-23 ("tasarım stil detayları da yoktu hiç burada") |
 | Büyük ikon olarak parlak 3D lacivert nesne (klasör) | 2026-12-23 üçüncü görsel grubu |
 | Manzara veya fotoğraf üstünde buzlu ve beyaz kartlar, hafta şeridi altında gündem, buğulu zeminde büyük seçim kartları, cam arama paleti | 2026-12-23 ikinci görsel grubu |
@@ -116,6 +119,8 @@ Kendi kimliği olanlara dokunma: Yuvmi (açık mavi cam, Schibsted Grotesk, deni
 
 ## Yeni öğrenilenler
 
+- 2026-12-23: Her şeyin elinde tek dokümanda olmasını istedi: renk paletleri, yazı tipleri, tasarım tarzları, web sitesi, takvim ve bildirim gibi şablonlar. Ayrı duran kataloğu da "tek dosya yap" diyerek içine aldırdı. `assets/dokuman.html` bunun için; ona ikinci bir dosya verme. Yeni palet, tarz veya şablon gelince `scripts/dokuman.py` içine ekleyip yeniden üret; yeni karenin renklerini `scripts/renk.py --ekle` ile atlasa kat. Renk atlasındaki küçük resimleri kaldırttı ("sadece renk paletleri kalmalı"); atlasa görsel koyma. Görsellerdeki renkli paletler dokümanda durur ama kendiliğinden kullanılmaz.
+
 - 2026-12-23: Dördüncü grupta pembe-mor çizgi çiçekler, renkli flu toplar ve siyah zeminde renkli süsler vardı. Renkli oldukları için eklenmedi. Damga çizimlerin krem kağıdı tek istisna olarak yalnız 28'de kullanıldı.
 
 - 2026-12-23: Üçüncü grupta mavi-sarı flu bir doku ve turuncu zeminli bir logo vardı. Sarı ve turuncu kataloğa eklenmedi, renkler lacivert ve beyaz kaldı.
@@ -124,6 +129,8 @@ Kendi kimliği olanlara dokunma: Yuvmi (açık mavi cam, Schibsted Grotesk, deni
 
 - 2026-12-21: Örnek ekranda blur yeterince belli değildi. Cam ancak arkasında ışık veya görsel varken fark edilir; düz lacivert üstüne cam koyup bırakma.
 
-- 2026-12-23: Referans görsel toplamayı bitirdi ("daha yüklemeyeceğim"); yeni görsel isteme. Katalog 1–96 esas. 32 mürekkep çizgi ve dalga sahnesi onun isteğiyle silindi, geri ekleme. Zayıf kaldığı için eklenmeyenler: krom hap düğme, fotoğraflı takvim, parlayan el çizimleri.
+- 2026-12-23: Referans görsel toplamayı bitirdi ("daha yüklemeyeceğim"); yeni görsel isteme. Sonradan kendisi pano atarsa yine ekle. Katalog 1–130 esas. 32 mürekkep çizgi ve dalga sahnesi onun isteğiyle silindi, geri ekleme. Zayıf kaldığı için eklenmeyen: parlayan el çizimleri.
+
+- 2026-12-23: Kataloğu 1'den başlayıp sırayla görmek istiyor ("1den itibaren sırayla göremedim"). Parçalar numara sırasıyla, soldan sağa dizilir; yeni parça sona, sıradaki numarayla eklenir. Genişe `genis` sınıfı ver, gruplara bölme.
 
 - 2026-12-23: Bir referansı "ekledim" demeden önce görseldeki ayrıntıya yakından bak (gölge, birleşim, doku, yazının yeri). Yalnız konusunu alıp basit bir şekil koymak ona eksik geliyor.

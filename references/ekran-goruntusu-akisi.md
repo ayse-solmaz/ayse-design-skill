@@ -34,5 +34,5 @@ Ortak olanı ara, çünkü tekrar eden şey gerçek tercihtir. Bulduklarını k�
 - Özel bilgi, müşteri adı veya görüntüdeki kişisel veriyi yazma.
 - Yeni satır eskisiyle çelişirse eskisini değiştir.
 - Kaydettiğini yanıtta bir cümleyle söyle.
-- Aynı görsel ikinci bir projede de istenirse kataloğa yeni numara olarak ekle: stil `assets/web/gorseller.css`, örnek `assets/katalog.html`, ad `SKILL.md` listesi. Var olan numaraları değiştirme, kullanıcı onları ezberliyor.
+- Aynı görsel ikinci bir projede de istenirse kataloğa yeni numara olarak ekle: stil `assets/web/gorseller.css`, örnek `assets/parcalar.html` (sona, `<section class="stack" id="131">` biçiminde), ad `SKILL.md` listesi. Sonra `python scripts/dokuman.py` çalıştır; numara şeridi kendiliğinden güncellenir. Var olan numaraları değiştirme, kullanıcı onları ezberliyor.
 - Renk, boşluk veya köşe tercihi genelse `tokens.json` dosyasını değiştir ve `build_tokens.py` çalıştır.
