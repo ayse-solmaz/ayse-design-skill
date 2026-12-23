@@ -15,5 +15,6 @@ Sonra bir projede "haydi tasarla" demek yeterli. Elle açmak için `/ayse-design
 - `SKILL.md`: kurallar ve çalışma biçimi
 - `tokens.json`: bütün renk, yazı, boşluk ve köşe değerleri
 - `scripts/build_tokens.py`: `tokens.json`'dan tema dosyalarını üretir ve kontrastı denetler
+- `scripts/cizim.py`, `scripts/sahne.py`: çizim setini ve büyük sahneleri üretir, kataloğa gömer
 - `assets/`: web, Flutter ve React Native tema dosyaları, `katalog.html` görsel kataloğu
-- `references/`: kurulum, ekran görüntüsü akışı ve beğeniler
+- `references/`: kurulum, katalog seçimi, çizim kuralları, ekran görüntüsü akışı ve beğeniler

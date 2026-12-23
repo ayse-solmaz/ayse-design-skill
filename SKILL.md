@@ -16,7 +16,7 @@ Kaynak: Ayşe'nin eski sohbetlerinde her projede tekrar istediği kurallar. Ayr�
 
 | Teknoloji | Kopyalanacak dosyalar (`assets/` içinde) |
 |---|---|
-| HTML, CSS veya herhangi bir web çerçevesi | `web/tokens.css`, `web/components.css`, `web/gorseller.css` |
+| HTML, CSS veya herhangi bir web çerçevesi | `web/tokens.css`, `web/components.css`, `web/gorseller.css`; çizim, sahne veya nokta baskı kullanıyorsan `web/cizimler.svg`, `web/sahneler.svg`, `web/dither.js` |
 | React / Next.js + Tailwind v4 | `web/` klasörünün tamamı |
 | Flutter | `flutter/ayse_tokens.dart`, `flutter/ayse_theme.dart` |
 | React Native / Expo | `react-native/tokens.ts`, `react-native/ayse.tsx` |
@@ -40,9 +40,16 @@ Figma kullanmıyor. Kodla yaptırıyor, sonuca bakıyor, ekran görüntüsü at�
 
 Yeni bir görsel uydurmadan önce kataloğa bak: `assets/katalog.html` (kod ve örnek), `assets/web/gorseller.css` (stil). Uygun olanı kendin seç; kullanıcı numarasıyla veya adıyla da isteyebilir.
 
-1 Hafta şeridi · 2 Alışkanlık ızgarası · 3 İlerleme halkası · 4 Gel-git eğrisi · 5 Ritim çubukları · 6 Zaman akışı · 7 İkili kart ızgarası · 8 Adım çizgisi · 9 Sohbet · 10 Flu kapak · 11 Buzlu cam · 12 Yağmurlu cam
+1 Hafta şeridi · 2 Alışkanlık ızgarası · 3 İlerleme halkası · 4 Gel-git eğrisi · 5 Ritim çubukları · 6 Zaman akışı · 7 İkili kart ızgarası · 8 Adım çizgisi · 9 Sohbet · 10 Flu kapak · 11 Buzlu cam · 12 Yağmurlu cam · 13 Noktalı ışık · 14 Dikey iz · 15 Ay takvimi · 16 Flu küre · 17 Cam kontroller · 18 Cam ikon · 19 Gündem · 20 Seçim kartları · 21 Arama paleti · 22 Flu yazı · 23 Basamaklı başlık · 24 Dither görsel · 25 Çizgili takvim · 26 Odak sayacı ve maskot · 27 Yumuşak kabartma · 28 Damga çizimler · 29 Parıltı çizgisi · 30 Duygu gözleri · 31 Gravür pul · 33 Parıltı şekilleri · 34 Akışkan nokta · 35 Köşe süsü · 36 Işık parlaması · 37 Ay evreleri · 38 Yörünge grafiği · 39 Kemer kart · 40 Hap menü · 41 Gravür altbilgi · 42 Poster başlık · 43 Cam mercek · 44 Piksel mozaik · 45 Organik desen · 46 Blok poster · 47 Cam küp geçiş · 48 Çizgili yükleyici · 49 Etiketli görsel · 50 Yapay zekâ asistanı · 51 Vurgulu metin · 52 Renk kartı · 53 Halka sayaç kartı · 54 İskelet ekran · 55 Dev sayı · 56 İlerleme seti · 57 Yan ray menü · 58 Klasör kart · 59 Özellik bentosu · 60 Taramalı grafik · 61 Tekerlek seçici · 62 Çentikli kaydırıcı · 63 Flu kurdele · 64 Oluklu cam · 65 Süreç karoları · 66 Duygu çarkı · 67 İç içe katmanlar · 68 Teknik işaretler · 69 Işıklı anıt · 70 Manzara listesi · 71 Vitrin kartı · 72 Su yansımalı yazı · 73 İpek kıvrım · 74 Logo panjuru · 75 Saha posterleri · 76 Marka panosu · 77 Yıl posteri · 78 Bulut hero · 79 Baskı açılış · 80 Baskı künyesi · 81 Büyük anahtar · 82 Yığılı görev · 83 Rüzgârlı hero · 84 Etiketli takvim · 85 Camda takvim · 86 Cam klasör · 87 Göksel çizgi · 88 Damga karolar · 89 Çizimli boş ekran · 90 Bağlı yazı · 91 Ters renk daire · 92 Flu siluet · 93 Işık çubukları · 94 Flu desen karoları · 95 Piksel erime · 96 Damga friz
 
-10, 11 ve 12 en sevdiği blurlu görünümlerdir. Her uygulamanın en az bir ana ekranında birini kullan: özet için 10, fotoğraf varsa 11, karşılama veya boş ekran için 12. Aynı ekrana ikisini koyma.
+Hangisinin nereye uyduğu [references/katalog-secimi.md](references/katalog-secimi.md) içinde gruplu durur; seçmeden önce oku. Her zaman geçerli olanlar:
+
+- Uygulamanın en az bir ana ekranında 10, 11 veya 12 olsun; en sevdiği blurlu görünümler bunlar.
+- Telefonda alt menü 40, tablet ve masaüstünde 57. Kontroller 17'deki camdan.
+- Yüklenirken 48 veya 54; dönen çember yok.
+- Çizim, ikon ve süs lacivert, koyu zeminde beyaz. Siyah yok.
+- İkon karosu ve yuvarlak düğme düz renktir. Parlak, içi ışıklı mavi top veya karo yapma; 59'da ikisini de sevmedi.
+- Çizim gerekiyorsa hazır seti kullan. Yeni çizim yapacaksan önce [references/cizim-dili.md](references/cizim-dili.md) dosyasını oku; parçaları birbirine değmeyen kaba çizimi geri çeviriyor.
 
 Bir ekrana içeriğin gerektirdiği kadarını koy, çoğunlukla bir veya iki tane. Flutter ve React Native'de aynı ölçü ve token'larla yeniden kur; katalogdaki HTML ölçü kaynağıdır.
 
@@ -93,6 +100,7 @@ Betik kontrastı denetler ve sorun varsa dosya üretmez. Üretilen dosyaları el
 - [ ] Lacivert baskın, Poppins kalın, her şey küçük harf
 - [ ] Blur ilk bakışta fark ediliyor: zeminde flu ışık var, camın arkası seçiliyor
 - [ ] Ekranda tek dolu düğme var
+- [ ] Çizimlere büyük boyda bakıldı: parçalar birbirine değiyor, noktalar çizginin üstünde, hiçbir uç kesik değil
 - [ ] Koda ham renk, ölçek dışı yazı boyu veya boşluk yazılmadı
 - [ ] Açık ve koyu modda ekran görüntüsüne bakıldı
 - [ ] 390 genişlikte yatay taşma yok, sabit gezinme içeriği örtmüyor
